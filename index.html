@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Strenge Sicherheitsregeln: nur eigene Dateien, keine Verbindungen nach außen, kein fremder Code -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mein Endo-Tracker</title>
+  <meta name="theme-color" content="#f5f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161416" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Endo-Tracker">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <main>
+      <!-- Heute -->
+      <div class="view" id="view-today">
+        <header class="topbar">
+          <button type="button" class="icon-btn" id="prev-day" aria-label="Vorheriger Tag"></button>
+          <div class="topbar-title"><span class="eyebrow" id="date-sub"></span><h1 id="date-label">Heute</h1></div>
+          <button type="button" class="icon-btn" id="next-day" aria-label="Nächster Tag"></button>
+        </header>
+        <section class="hero" id="hero"></section>
+        <h2 class="block-title">Check-in</h2>
+        <div id="form" class="secs"></div>
+        <section class="plan" id="plan"></section>
+      </div>
+
+      <!-- Übersicht -->
+      <div class="view" id="view-dash" hidden>
+        <header class="page-head"><span class="eyebrow">Deine Muster</span><h1>Übersicht</h1></header>
+        <div class="seg seg-range" id="range" role="radiogroup" aria-label="Zeitraum">
+          <button type="button" role="radio" data-range="7" aria-checked="true">Woche</button>
+          <button type="button" role="radio" data-range="30" aria-checked="false">Monat</button>
+          <button type="button" role="radio" data-range="90" aria-checked="false">3 Monate</button>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <section class="card"><h2>Symptome pro Tag</h2><div class="scroll-x" id="chart-heat"></div></section>
+        <section class="card"><h2>Energie, Stimmung, Anspannung</h2><div id="chart-lines" class="chart"></div></section>
+        <section class="card"><h2>Durchschnittliche Stärke</h2><div id="chart-bars"></div></section>
+        <section class="card"><h2>Nach Zyklusphase</h2><div id="chart-phase" class="scroll-x"></div></section>
+        <section class="card"><h2>Zusammenhänge</h2><div id="insights"></div></section>
+      </div>
+
+      <!-- Einstellungen -->
+      <div class="view" id="view-settings" hidden>
+        <header class="page-head"><span class="eyebrow">App</span><h1>Einstellungen</h1></header>
+        <div id="settings-form"></div>
+      </div>
+    </main>
+
+    <nav class="tabbar" aria-label="Hauptnavigation">
+      <button type="button" data-view="today" data-icon="today" aria-current="page">Heute</button>
+      <button type="button" data-view="dash" data-icon="chart">Übersicht</button>
+      <button type="button" data-view="settings" data-icon="settings">Einstellungen</button>
+    </nav>
+  </div>
+
+  <div id="lock" class="lock" hidden></div>
+  <div id="clipbar" class="clipbar" hidden><span>Gesundheitsdaten in der Zwischenablage</span><button type="button" id="clip-clear">Leeren</button></div>
+  <div id="saved" aria-live="polite">Gespeichert</div>
+  <div id="toast" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
